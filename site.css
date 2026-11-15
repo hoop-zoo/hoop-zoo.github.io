@@ -1,4 +1,5 @@
-/* Hoop Zoo website: privacy policy and support pages (TR + EN). System fonts only, no trackers. */
+/* Hoop Zoo website: privacy policy and support pages in the game's fifteen languages. System fonts
+   only, no scripts, no trackers. Written by the game repository's `node scripts/site.mjs`. */
 :root {
   --ink: #2a1c3d;
   --muted: #5b4a73;
@@ -78,7 +79,8 @@ body {
   justify-content: center;
 }
 
-.hero nav a {
+.hero nav a,
+.hero nav summary {
   color: #fff;
   text-decoration: none;
   border: 1.5px solid rgba(255, 255, 255, 0.6);
@@ -86,10 +88,60 @@ body {
   padding: 7px 16px;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.5;
 }
 
-.hero nav a:hover {
+.hero nav a:hover,
+.hero nav summary:hover {
   background: rgba(255, 255, 255, 0.15);
+}
+
+/* The language menu: plain HTML (details/summary), no script. Open, it takes a line of its own. */
+.hero nav details[open] {
+  flex: 0 1 100%;
+}
+
+.hero nav summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.hero nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.hero nav summary::after {
+  content: ' ▾';
+}
+
+.hero nav details[open] summary::after {
+  content: ' ▴';
+}
+
+.hero nav .langs {
+  margin: 12px auto 0;
+  max-width: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero nav .langs a,
+.hero nav .langs span {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hero nav .langs span {
+  background: #fff;
+  color: #1d5cc8;
 }
 
 main {
@@ -129,7 +181,8 @@ p {
 
 ul,
 ol {
-  margin: 0 0 14px 22px;
+  margin: 0 0 14px;
+  margin-inline-start: 22px;
 }
 
 li {
@@ -138,6 +191,25 @@ li {
 
 strong {
   font-weight: 750;
+}
+
+/* Scripts without a real italic (the browser would only slant the letters): names of buttons are set
+   in a heavier weight instead. */
+:lang(ja) em,
+:lang(ko) em,
+:lang(zh) em,
+:lang(ar) em,
+:lang(hi) em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+/* Arabic and Hindi letters join: no tightened spacing. */
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(hi) h1,
+:lang(hi) h2 {
+  letter-spacing: 0;
 }
 
 table {
@@ -149,7 +221,7 @@ table {
 
 th,
 td {
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
@@ -168,6 +240,7 @@ a {
 .mail {
   font-size: 18px;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -180,4 +253,11 @@ footer {
 
 footer a {
   color: inherit;
+}
+
+/* A translated page says so after its footer, and where the English page is. */
+.translation {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13.5px;
 }
